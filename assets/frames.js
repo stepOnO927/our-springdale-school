@@ -46,7 +46,7 @@ function show(index){
   current=(index+visible.length)%visible.length;
   const item=visible[current],thumb=item.querySelector('img');
   activate(thumb);
-  screen.srcset=thumb.srcset;
+  screen.removeAttribute('srcset');
   setZoom(false);
   dialog.querySelector('[data-print-id]').textContent=item.dataset.id;
   screen.src=item.querySelector('button').dataset.full;
@@ -70,6 +70,7 @@ stage.ontouchstart=e=>{start=!dialog.classList.contains('enlarged')&&e.touches.l
 stage.ontouchcancel=()=>{start=null};
 stage.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];start=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy))show(current+(dx<0?1:-1))};
 filter('All');
+
 
 
 
