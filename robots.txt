@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /api/
+Sitemap: https://stepono927.github.io/our-springdale-school/sitemap.xml
