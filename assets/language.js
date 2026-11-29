@@ -25,6 +25,9 @@
   }
   document.addEventListener('DOMContentLoaded',updateLinks);
   window.addEventListener('hashchange',updateLinks);
+  document.addEventListener('click',event=>{
+    if(event.target.closest?.('.languages a[hreflang]'))updateLinks();
+  },true);
   const messages={
     'Loading photograph…':['正在加载照片…','Cargando fotografía…'],
     'Fit image':['适应屏幕','Ajustar a la pantalla'],
