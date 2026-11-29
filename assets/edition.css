@@ -59,3 +59,21 @@ body:has(#directory[open]){overflow:hidden}
 }
 .v2-cover .edition-print{z-index:0}.v2-cover .edition-print a{display:block}.v2-cover h1{pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.edition-print a img{transition:filter .35s ease}.edition-print a:hover img,.edition-print a:focus-visible img{filter:brightness(1.08)}}
+
+/* Campus news and its front-page entry */
+.index-news{padding:clamp(36px,5vw,84px) var(--gutter);border-top:var(--hair);display:grid;grid-template-columns:1fr 3fr;gap:1rem}
+.index-news small,.news-kicker{font:600 .76rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.index-news h2{font:400 clamp(30px,5vw,70px)/1 var(--serif);letter-spacing:-.045em;margin:0}
+.index-news a:hover,.index-news a:focus-visible{text-decoration:underline}
+.index-news p{margin:.65rem 0 0}
+.news-head{padding:clamp(36px,8vw,110px) var(--gutter);background:var(--navy);color:var(--paper)}
+.news-head h1{font:400 clamp(48px,11vw,144px)/.93 var(--serif);letter-spacing:-.065em;margin:.22em 0}
+.news-head h1 i{color:var(--gold)}
+.news-head>p:last-child{max-width:46ch;margin-bottom:0}
+.news-story{padding:clamp(36px,7vw,92px) var(--gutter);max-width:56rem;scroll-margin-top:92px}
+.news-story h2{font:400 clamp(35px,6vw,79px)/.98 var(--serif);letter-spacing:-.05em;margin:.24em 0 .4em}
+.news-story p{max-width:63ch}
+.news-story .news-deck{font:400 clamp(21px,3vw,30px)/1.25 var(--serif)}
+.news-story .news-source{margin-top:2rem;border-top:var(--hair);padding-top:1rem;font-size:.9rem}
+.news-story a{text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:620px){.index-news{grid-template-columns:1fr}}
