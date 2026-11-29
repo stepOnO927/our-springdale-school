@@ -23,7 +23,7 @@ function filter(category){
   for(const item of plates)item.hidden=(category!=='All'&&item.dataset.category!==category)||(motif.value!==''&&item.dataset.motif!==motif.value);
   visible=plates.filter(item=>!item.hidden);
   for(const button of filters)button.setAttribute('aria-pressed',String(button.dataset.filter===category));
-  document.querySelector('.frame-count').textContent=visible.length+(visible.length===1?' photograph':' photographs');
+  document.querySelector('.frame-count').textContent=window.springdaleLanguage.count(visible.length,'photograph');
   for(const section of document.querySelectorAll('.snow,.frames-cover,.frame-grid'))section.hidden=!section.querySelector('.plate:not([hidden])');
 }
 motif.onchange=()=>filter(activeCategory);
@@ -54,7 +54,7 @@ function imageFor(item, enlarged, thumbnail=false){
   return image;
 }
 function setState(message,canRetry=false){
-  statusLine.textContent=message;
+  statusLine.textContent=window.springdaleLanguage.text(message);
   retry.hidden=!canRetry;
 }
 function cancel(){
@@ -90,10 +90,10 @@ async function show(index,enlarged=false){
     stage.scrollTo(0,0);
     zoom.disabled=preview;
     zoom.setAttribute('aria-pressed',String(enlarged&&!preview));
-    zoom.textContent=enlarged&&!preview?'Fit image':'Zoom in';
+    zoom.textContent=window.springdaleLanguage.text(enlarged&&!preview?'Fit image':'Zoom in');
     for(const [key,value] of Object.entries({
       'print-id':item.dataset.id,title:item.querySelector('.plate-name').textContent,
-      category:item.dataset.category+' · '+item.dataset.locationEvidence,
+      category:[item.dataset.category,item.dataset.locationEvidence].map(window.springdaleLanguage.text).join(' · '),
       credit:item.querySelector('.plate-credit').textContent,counter:(current+1)+' / '+visible.length
     }))dialog.querySelector('[data-'+key+']').textContent=value;
     setState(preview?'Preview resolution. Full image unavailable.':'',preview);

@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('.archive-filter');
   if (!form) return;
+  const {text,count:formatCount}=window.springdaleLanguage;
   const rows = Array.from(document.querySelectorAll('.catalogue-row'));
   const count = document.querySelector('#archive-count');
   function filter() {
@@ -14,7 +15,7 @@
         && (!kind || kind === row.dataset.kind));
       if (!row.hidden) matches++;
     }
-    count.textContent = matches ? matches + (matches === 1 ? ' record' : ' records') : 'No matching records. Try another search or period.';
+    count.textContent = matches ? formatCount(matches,'record') : text('No matching records. Try another search or period.');
   }
   form.addEventListener('input', filter);
   form.addEventListener('change', filter);
@@ -24,19 +25,19 @@
   if (!photo) return;
   const viewer = document.createElement('dialog');
   viewer.className = 'plate-viewer';
-  viewer.setAttribute('aria-label', 'New Windsor aerial photograph');
+  viewer.setAttribute('aria-label', text('New Windsor aerial photograph'));
   const controls = document.createElement('div');
   controls.className = 'plate-controls';
   const close = document.createElement('button');
-  close.textContent = 'Close photograph ×';
+  close.textContent = text('Close photograph ×');
   const zoom = document.createElement('button');
-  zoom.textContent = 'View at full size';
+  zoom.textContent = text('View at full size');
   zoom.setAttribute('aria-pressed', 'false');
   controls.append(zoom, close);
   const viewport = document.createElement('div');
   viewport.className = 'plate-scroll';
   viewport.tabIndex = 0;
-  viewport.setAttribute('aria-label', 'Photograph. Use arrow keys to pan at full size.');
+  viewport.setAttribute('aria-label', text('Photograph. Use arrow keys to pan at full size.'));
   const picture = photo.querySelector('img').cloneNode();
   viewport.append(picture);
   const credit = document.createElement('p');
@@ -47,7 +48,7 @@
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     viewport.classList.remove('full');
-    zoom.textContent = 'View at full size';
+    zoom.textContent = text('View at full size');
     zoom.setAttribute('aria-pressed', 'false');
     viewer.showModal();
     close.focus();
@@ -57,7 +58,7 @@
   zoom.addEventListener('click', () => {
     const enlarged = viewport.classList.toggle('full');
     zoom.setAttribute('aria-pressed', String(enlarged));
-    zoom.textContent = enlarged ? 'Fit photograph' : 'View at full size';
+    zoom.textContent = text(enlarged ? 'Fit photograph' : 'View at full size');
     viewport.focus();
   });
 })();
