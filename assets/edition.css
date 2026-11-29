@@ -77,3 +77,14 @@ body:has(#directory[open]){overflow:hidden}
 .news-story .news-source{margin-top:2rem;border-top:var(--hair);padding-top:1rem;font-size:.9rem}
 .news-story a{text-decoration:underline;text-underline-offset:.15em}
 @media(max-width:620px){.index-news{grid-template-columns:1fr}}
+.news-story{max-width:72rem;margin-inline:auto}
+.news-copy{max-width:68ch}
+.news-copy h3{font:400 clamp(25px,4vw,38px)/1.08 var(--serif);letter-spacing:-.025em;margin:1.7em 0 .45em}
+.news-copy p{line-height:1.72}
+.news-figure{margin:2rem 0 2.6rem}
+.news-figure img{display:block;width:100%;height:auto}
+.news-figure figcaption{border-bottom:var(--hair);padding:.8rem 0;color:#39342f}
+.news-photo-link{display:inline-block;font-weight:700}
+.news-source h3{font-size:1.25rem;margin:0 0 .55rem}
+.news-source ul{margin:0;padding-inline-start:1.2rem}
+.news-source li+li{margin-top:.65rem}
